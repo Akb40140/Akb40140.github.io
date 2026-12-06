@@ -178,7 +178,10 @@ p { margin: 0 0 var(--s2); }
 .block.alt { background: var(--bg-alt); }
 .two-col { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s5); }
 .num { display: block; font-family: var(--mono); font-size: .85rem; font-weight: 500; color: var(--accent); letter-spacing: .05em; margin-bottom: 6px; }
+main { counter-reset: sec; }
+.num { counter-increment: sec; }
 .num::before { content: "// "; opacity: .7; }
+.num::after { content: counter(sec, decimal-leading-zero); }
 .prose p, p.prose { max-width: 680px; }
 
 /* Experience */
@@ -435,3 +438,12 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .contact-list a::after { content: none !important; }
   .ph { color: #000; background: #fff; border: 1px dashed #000; }
 }
+
+/* Unfilled placeholders stay in the code but are hidden on the live site.
+   Add ?draft to the URL to see them. */
+html:not(.draft) .ph,
+html:not(.draft) .acad-facts > div:has(.ph),
+html:not(.draft) .impact > div:has(.ph),
+html:not(.draft) p:has(> .ph),
+html:not(.draft) section:has(.ph-block) { display: none !important; }
+html:not(.draft) .acad-facts:not(:has(> div:not(:has(.ph)))) { display: none; }
